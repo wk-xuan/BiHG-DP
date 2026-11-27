@@ -1,0 +1,15 @@
+/EventData/
+/runs/
+*.csv
+*.xes
+*.xes.gz
+*.pt
+*.pnml
+*.bpmn
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.vscode/
+torchinductor_*/
+torch_geometric.nn.*.py
