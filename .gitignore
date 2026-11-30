@@ -1,6 +1,8 @@
 /EventData/
 /runs/
 *.csv
+!/paper/artifacts.csv
+!/paper/results/*.csv
 *.xes
 *.xes.gz
 *.pt

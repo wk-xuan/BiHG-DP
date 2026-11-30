@@ -8,6 +8,7 @@ import torch
 from torch_geometric import seed_everything
 
 from src.evaluate.evaluator import calculateMetricsAtThreshold, collectOutputs
+from src.evaluate.frozen_fpr import freeze_validation_fpr_budgets
 from src.evaluate.threshold_strategies import select_f1_threshold
 
 
@@ -75,7 +76,8 @@ def train_baseline(config, prepared):
         raise ValueError(f"Unknown baseline backend: {backend}")
     model, outputs, summary, encoding = train(config, prepared, device)
     _, targets, scores = outputs
-    threshold = select_f1_threshold([int(target > 0) for target in targets], scores)["threshold"]
+    labels = [int(target > 0) for target in targets]
+    threshold = select_f1_threshold(labels, scores)["threshold"]
     result = {
         **summary,
         "modelParameterCount": sum(parameter.numel() for parameter in model.parameters()),
@@ -85,6 +87,7 @@ def train_baseline(config, prepared):
         "validationF1Metrics": (
             None if threshold is None else calculateMetricsAtThreshold(*outputs, threshold)
         ),
+        "validationFprBudgets": freeze_validation_fpr_budgets(labels, scores),
     }
     checkpoint = {
         "modelName": config.model.name,

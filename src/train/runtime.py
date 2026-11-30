@@ -5,6 +5,7 @@ import torch
 from torch_geometric import seed_everything
 
 from src.evaluate.evaluator import calculateMetricsAtThreshold, collectOutputs
+from src.evaluate.frozen_fpr import freeze_validation_fpr_budgets
 from src.evaluate.threshold_strategies import select_f1_threshold
 from src.graph.tensor_encoder import createDataLoader, createGraphBuilder, encodeGraphTensors
 from src.models.model import DeviancePredictor
@@ -26,7 +27,8 @@ def train_native(config, prepared):
     weight = torch.tensor([prepared.positiveWeightValue], device=device)
     chosen = trainCheckpointSelection(model, graphs, optimizer, device, weight, config)
     outputs = chosen["outputs"]
-    threshold = select_f1_threshold([int(target > 0) for target in outputs[1]], outputs[2])["threshold"]
+    labels = [int(target > 0) for target in outputs[1]]
+    threshold = select_f1_threshold(labels, outputs[2])["threshold"]
     report = {
         "bestEpoch": chosen["bestEpoch"],
         "finalEpoch": chosen["finalEpoch"],
@@ -35,6 +37,7 @@ def train_native(config, prepared):
         "validationMetrics": chosen["validationMetrics"],
         "validationF1Threshold": threshold,
         "validationF1Metrics": None if threshold is None else calculateMetricsAtThreshold(*outputs, threshold),
+        "validationFprBudgets": freeze_validation_fpr_budgets(labels, outputs[2]),
     }
     checkpoint = {
         "stateDictionary": chosen["stateDictionary"],

@@ -4,6 +4,8 @@
 
 BiHG-DP predicts whether an ongoing process case will deviate structurally from a reference process after its observed event prefix. This repository includes BiHG-DP, four comparison baselines, and five ablation variants.
 
+[Quick start](#quick-start) · [Paper benchmark and reproduction](#paper-benchmark-and-reproduction) · [Three-seed results](paper/results/README.md)
+
 ## Installation
 
 Use Python 3.13. Run these commands from the project root. The activation command below is for PowerShell. On Linux or macOS, use `source .venv/bin/activate` and install PyTorch for your platform.
@@ -40,7 +42,7 @@ For MobIS, the default filename refers to the complete-case subset. To use the s
 
 Helpdesk CSV uses `CaseID`, `ActivityID`, and `CompleteTimestamp`. XES uses the standard case and event `concept:name` keys and event `time:timestamp`. [Dataset field mappings](src/config.py)
 
-## Train, validate, and test
+## Quick start
 
 For a quick run with Helpdesk, place only `helpdesk.csv` at the default path above.
 
@@ -49,7 +51,7 @@ python run.py train --dataset helpdesk --device cpu --epochs 2 --output runs/hel
 python run.py test --run-dir runs/helpdesk-quick --device cpu
 ```
 
-Training splits the input by case into 70% training, 15% validation, and 15% test. The model and split seeds both default to 42 and can be set with `--seed` and `--data-seed`. Training discovers a reference Petri net from the training cases using the Inductive Miner and labels prefixes from alignment deviations. It fits feature encoders on training cases and uses validation to select the checkpoint and maximum-F1 threshold. Testing loads the completed training run and evaluates the held-out cases with both the fixed 0.5 threshold and the validation-selected threshold.
+These commands prepare a fresh run. Training splits the input by case into 70% training, 15% validation, and 15% test. The model and split seeds both default to 42 and can be set with `--seed` and `--data-seed`. By default, training discovers a reference Petri net from the training cases using the Inductive Miner and labels prefixes from alignment deviations. It fits feature encoders on training cases and uses validation to select the checkpoint and decision thresholds. Testing loads the completed run and applies those frozen thresholds to its held-out cases.
 
 To use a process model you already have, add `--reference <path.bpmn>` or `--reference <path.pnml>` to the training command. For automatic discovery, `--noise-threshold` defaults to 0.2. The training prefixes need both classes. If discovery yields only one class, try a different noise threshold or supply a reference process. Reference models can produce different deviation labels, so compare scores only for runs using the same labeling protocol.
 
@@ -70,21 +72,46 @@ Omit `--epochs` for the model's default schedule. BiHG-DP and its ablations allo
 | Local file | Contents |
 | --- | --- |
 | `reference.pnml`, `data_state.json` | Reference process, case split, and fitted data definitions |
-| `checkpoint.pt`, `run.json` | Validation-selected checkpoint and run configuration |
-| `validation.json` | Validation metrics, selected epoch, and decision threshold |
-| `test.json` | Held-out AP, AUROC, and classification metrics at the two thresholds |
+| `checkpoint.pt`, `run.json` | Validation-selected checkpoint, run configuration, and frozen thresholds |
+| `validation.json` | Validation metrics, selected epoch, and threshold selection details |
+| `test.json` | Held-out AP, AUROC, Fixed 0.5 and Val-F1 results, and frozen FPR-budget results |
+
+## Paper benchmark and reproduction
+
+The paper uses 12 event logs, a frozen 70/15/15 case split (data seed 42), and model seeds 42, 123, and 2026. Eligible prefixes have at least two events. The paper labels use the fixed reference models and precomputed alignments identified in the [frozen artifact index](paper/ARTIFACTS.md) and [file-level checksums](paper/artifacts.csv). Supplying a reference model with `--reference` sets the model for a fresh run. Exact comparison with the paper also requires the matching event-log identity, case membership and order, and alignment artifacts. The index lists which inputs are bundled and where external inputs come from.
+
+The revised BPIC20 Permit benchmark excludes `case:Overspent`, `case:OverspentAmount`, and `case:TotalDeclared` before feature preparation. The public preset applies these exclusions. For the structural comparison in Figure 6, `unidirectional`, `homogeneous`, and `no_attention` correspond to unidirectional graph, relation-shared encoding, and mean pooling. Each contrast uses the paper's main BiHG-DP run at seed 42 as the full-model reference. The separate three-seed NoHNR comparison uses `no_hard_negative`.
+
+### Frozen validation FPR budgets
+
+For each run and budget (1%, 5%, or 10%), the evaluator allows at most `floor(budget × number of validation negatives)` validation false positives. It treats equal scores as a group, maximizes recall, and breaks ties by fewer false positives and then a higher threshold. A finite threshold predicts positive at `score >= threshold`. The evaluator can reject all prefixes when the budget admits no positive detections.
+
+The selected threshold is frozen before test scoring. The test output reports realized FPR, recall, precision, confusion counts, and whether the test FPR met the nominal budget. Val-F1 is held-out F1 at the threshold maximizing validation F1. AP and AUROC use the continuous held-out scores.
+
+To evaluate saved validation and test predictions, use the offline command. Each JSON can supply `y_true` and `y_score` arrays of binary labels and positive-class probabilities. Use separate files from the same model run. If the files include prefix lengths, the evaluator uses prefixes of length two or greater. The validation population must contain both classes.
+
+```text
+python run.py evaluate-fpr --validation path/to/validation.json --test path/to/test.json --output runs/frozen-fpr.json
+```
+
+Runs created before budget support retain the existing `test.json` fields. If validation and test probabilities are available for those runs, the offline command can compute the frozen-budget results.
+
+### Published results
+
+The [paper tables](paper/results/README.md) include the five-method three-seed ranking and classification results, frozen-budget results, the paired three-seed NoHNR comparison, and the seed-42 data behind Figure 6. Seed-level metrics are aggregated with sample standard deviations. Macro means give each log equal weight.
 
 ## Source layout
 
 ```text
-run.py                 Training and test commands
+run.py                 Training, testing, and offline FPR evaluation
 src/config.py          Dataset, model, and training presets
 src/preprocessing/     Log loading, case splits, alignment labels, and features
 src/graph/             Graph construction and tensor encoding
 src/models/            BiHG-DP and ablations
 src/baselines/         BPDP, PROPHET, and PGTNet
 src/train/             Training and checkpoint selection
-src/evaluate/          Metrics and thresholds
+src/evaluate/          Metrics and threshold selection
+paper/                 Paper tables and frozen artifact index
 ```
 
 The PGTNet classification baseline uses upstream PGTNet configurations and GraphGPS encoders. [PGTNet license](src/baselines/pgtnet/PGTNET_LICENSE.txt) · [GraphGPS license](src/baselines/pgtnet/UPSTREAM_LICENSE.txt)

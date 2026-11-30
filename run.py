@@ -136,6 +136,7 @@ def train(args):
         "config": asdict(config),
         "decisionThreshold": result["decisionThreshold"],
         "validationF1Threshold": result.get("validationF1Threshold"),
+        "validationFprBudgets": result["validationFprBudgets"],
     })
     print(f"Validation results: {run_dir / 'validation.json'}")
     print(f"Next: python run.py test --run-dir \"{run_dir}\"")
@@ -144,6 +145,7 @@ def train(args):
 def test(args):
     import torch
 
+    from src.evaluate.frozen_fpr import apply_frozen_fpr_budgets
     from src.evaluate.threshold_strategies import point_metrics, ranking_metrics
     from src.preprocessing.preprocessor import prepare_testing
 
@@ -170,8 +172,7 @@ def test(args):
     scores = [float(score) for score in scores]
     ranking = ranking_metrics(labels, scores)
     best_f1 = run["validationF1Threshold"]
-    output.parent.mkdir(parents=True, exist_ok=True)
-    write_json(output, {
+    result = {
         "dataset": config.dataset.name,
         "model": config.model.name,
         "testCases": len(prepared.caseSplit.testIds),
@@ -180,8 +181,33 @@ def test(args):
         "validation_max_f1": point_metrics(labels, scores, float(best_f1)) if best_f1 is not None else None,
         "average_precision": ranking["average_precision"],
         "auroc": ranking["auroc"],
-    })
+    }
+    if "validationFprBudgets" in run:
+        result["frozen_validation_fpr_budgets"] = apply_frozen_fpr_budgets(
+            labels, scores, run["validationFprBudgets"],
+        )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    write_json(output, result)
     print(f"Test results: {output}")
+
+
+def evaluate_fpr(args):
+    from src.evaluate.frozen_fpr import (apply_frozen_fpr_budgets, freeze_validation_fpr_budgets,
+                                         read_prediction_json)
+
+    if args.output.exists():
+        raise FileExistsError(f"Evaluation output already exists: {args.output}. Choose a new --output path.")
+    if args.validation.samefile(args.test):
+        raise ValueError("validation and held-out test predictions must be different files")
+    validation_labels, validation_scores = read_prediction_json(args.validation, "validation")
+    selections = freeze_validation_fpr_budgets(validation_labels, validation_scores)
+    if selections is None:
+        raise ValueError("validation predictions need both positive and negative labels for FPR selection")
+    test_labels, test_scores = read_prediction_json(args.test, "test")
+    result = apply_frozen_fpr_budgets(test_labels, test_scores, selections)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    write_json(args.output, {"frozen_validation_fpr_budgets": result})
+    print(f"Frozen FPR test results: {args.output}")
 
 
 def main():
@@ -208,6 +234,12 @@ def main():
     test_parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     test_parser.add_argument("--output", type=Path, help="new JSON output; defaults to test.json in the run directory")
     test_parser.set_defaults(handler=test)
+
+    fpr_parser = commands.add_parser("evaluate-fpr", help="apply validation FPR budgets to archived test predictions")
+    fpr_parser.add_argument("--validation", type=Path, required=True, help="validation prediction JSON")
+    fpr_parser.add_argument("--test", type=Path, required=True, help="held-out test prediction JSON")
+    fpr_parser.add_argument("--output", type=Path, required=True, help="new evaluation JSON")
+    fpr_parser.set_defaults(handler=evaluate_fpr)
 
     args = parser.parse_args()
     try:

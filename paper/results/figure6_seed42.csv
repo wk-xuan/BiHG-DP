@@ -1,0 +1,82 @@
+panel,dataset_id,dataset,ablation,contrast,operating_point,model_seed,data_seed,metric,full,ablated,full_minus_ablated_pp
+a,helpdesk,Helpdesk,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.17525773195876287,0.18604651162790697,-1.07887796691441
+a,helpdesk,Helpdesk,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.17525773195876287,0.18796992481203006,-1.271219285326719
+a,helpdesk,Helpdesk,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.17525773195876287,0.23703703703703705,-6.177930507827417
+a,mobis,MobIS,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.5673575129533679,0.6363636363636364,-6.9006123410268465
+a,mobis,MobIS,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.5673575129533679,0.5509656652360515,1.6391847717316388
+a,mobis,MobIS,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.5673575129533679,0.5478194338179035,1.9538079135464348
+a,sepsis,Sepsis,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.6470588235294118,0.3642105263157895,28.284829721362232
+a,sepsis,Sepsis,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.6470588235294118,0.6832844574780058,-3.6225633948594016
+a,sepsis,Sepsis,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.6470588235294118,0.6306068601583114,1.6451963371100442
+a,bpic12a,BPIC12A,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.35807560137457045,0.3463653023824068,1.1710298992163637
+a,bpic12a,BPIC12A,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.35807560137457045,0.3577339274347549,0.03416739398155455
+a,bpic12a,BPIC12A,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.35807560137457045,0.3651155222909209,-0.7039920916350473
+a,bpic12o,BPIC12O,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.7002700270027002,0.7355163727959698,-3.5246345793269573
+a,bpic12o,BPIC12O,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.7002700270027002,0.707932141219624,-0.7662114216923754
+a,bpic12o,BPIC12O,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.7002700270027002,0.7323580034423408,-3.2087976439640564
+a,bpic17a,BPIC17A,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.09387795865375012,0.09277504105090312,0.11029176028470034
+a,bpic17a,BPIC17A,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.09387795865375012,0.09532037437005039,-0.14424157163002715
+a,bpic17a,BPIC17A,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.09387795865375012,0.09421046525118923,-0.03325065974391084
+a,bpic17o,BPIC17O,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.34972677595628415,0.5886997285961016,-23.89729526398175
+a,bpic17o,BPIC17O,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.34972677595628415,0.11474469305794607,23.49820828983381
+a,bpic17o,BPIC17O,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.34972677595628415,0.03876438522107813,31.096239073520604
+a,bpic20dom,BPIC20 Domestic,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.851985559566787,0.833922261484099,1.8063298082688029
+a,bpic20dom,BPIC20 Domestic,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.851985559566787,0.8686131386861314,-1.6627579119344427
+a,bpic20dom,BPIC20 Domestic,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.851985559566787,0.8380281690140845,1.3957390552702509
+a,bpic20int,BPIC20 International,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.5352335708630246,0.5434343434343434,-0.8200772571318793
+a,bpic20int,BPIC20 International,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.5352335708630246,0.5313496280552603,0.38839428077642735
+a,bpic20int,BPIC20 International,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.5352335708630246,0.5112209965766451,2.4012574286379484
+a,bpic20per,BPIC20 Permit,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.715012041744715,0.7059453668987681,0.906667484594692
+a,bpic20per,BPIC20 Permit,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.715012041744715,0.7098674521354934,0.5144589609221595
+a,bpic20per,BPIC20 Permit,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.715012041744715,0.7143229846073572,0.06890571373577847
+a,bpic20pre,BPIC20 Prepaid,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.4460431654676259,0.41687344913151364,2.916971633611226
+a,bpic20pre,BPIC20 Prepaid,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.4460431654676259,0.38522427440633245,6.081889106129346
+a,bpic20pre,BPIC20 Prepaid,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.4460431654676259,0.4218362282878412,2.4206937179784727
+a,bpic20req,BPIC20 Request,unidirectional,Unidirectional graph,fixed_0_5,42,42,f1,0.7562189054726368,0.6746031746031746,8.161573086946216
+a,bpic20req,BPIC20 Request,homogeneous,Relation-shared encoding,fixed_0_5,42,42,f1,0.7562189054726368,0.803921568627451,-4.77026631548142
+a,bpic20req,BPIC20 Request,no_attention,Mean pooling,fixed_0_5,42,42,f1,0.7562189054726368,0.7738693467336684,-1.7650441261031546
+b,helpdesk,Helpdesk,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.175,0.16853932584269662,0.6460674157303364
+b,helpdesk,Helpdesk,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.175,0.1794871794871795,-0.4487179487179499
+b,helpdesk,Helpdesk,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.175,0.21052631578947367,-3.552631578947368
+b,mobis,MobIS,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.6421613673956993,0.6424890246230197,-0.032765722732042146
+b,mobis,MobIS,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.6421613673956993,0.6269592476489029,1.5202119746796416
+b,mobis,MobIS,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.6421613673956993,0.6413043478260869,0.08570195696123717
+b,sepsis,Sepsis,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.6423357664233577,0.3554006968641115,28.693506955924615
+b,sepsis,Sepsis,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.6423357664233577,0.718978102189781,-7.6642335766423315
+b,sepsis,Sepsis,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.6423357664233577,0.6485753052917232,-0.6239538868365591
+b,bpic12a,BPIC12A,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.35854545454545456,0.34596577017114916,1.25796843743054
+b,bpic12a,BPIC12A,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.35854545454545456,0.35992089650626236,-0.13754419608077995
+b,bpic12a,BPIC12A,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.35854545454545456,0.3648780487804878,-0.633259423503324
+b,bpic12o,BPIC12O,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.731829573934837,0.735071488645921,-0.32419147110839264
+b,bpic12o,BPIC12O,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.731829573934837,0.7332775919732442,-0.14480180384071062
+b,bpic12o,BPIC12O,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.731829573934837,0.7367088607594937,-0.4879286824656659
+b,bpic17a,BPIC17A,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.09162491052254831,0.08927212782145574,0.23527827010925706
+b,bpic17a,BPIC17A,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.09162491052254831,0.09078114004222379,0.08437704803245238
+b,bpic17a,BPIC17A,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.09162491052254831,0.09357060849598163,-0.19456979734333163
+b,bpic17o,BPIC17O,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.5212527964205816,0.5970836531082118,-7.583085668763012
+b,bpic17o,BPIC17O,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.5212527964205816,0.5789879270485486,-5.773513062796698
+b,bpic17o,BPIC17O,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.5212527964205816,0.5294271514517395,-0.8174355031157821
+b,bpic20dom,BPIC20 Domestic,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.8321678321678322,0.8280701754385965,0.4097656729235677
+b,bpic20dom,BPIC20 Domestic,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.8321678321678322,0.8676470588235294,-3.547922665569725
+b,bpic20dom,BPIC20 Domestic,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.8321678321678322,0.8592592592592593,-2.709142709142709
+b,bpic20int,BPIC20 International,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.5565912117177098,0.551375276636105,0.5215935081604783
+b,bpic20int,BPIC20 International,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.5565912117177098,0.5373032169746749,1.9287994743034886
+b,bpic20int,BPIC20 International,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.5565912117177098,0.5330751855437238,2.351602617398596
+b,bpic20per,BPIC20 Permit,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.7061728395061728,0.7054026503567788,0.07701891493939739
+b,bpic20per,BPIC20 Permit,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.7061728395061728,0.71,-0.3827160493827142
+b,bpic20per,BPIC20 Permit,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.7061728395061728,0.7165354330708661,-1.0362593564693268
+b,bpic20pre,BPIC20 Prepaid,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.30917874396135264,0.40993788819875776,-10.075914423740512
+b,bpic20pre,BPIC20 Prepaid,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.30917874396135264,0.3856749311294766,-7.6496187168123955
+b,bpic20pre,BPIC20 Prepaid,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.30917874396135264,0.4178082191780822,-10.862947521672956
+b,bpic20req,BPIC20 Request,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.7634408602150538,0.6746031746031746,8.88376856118791
+b,bpic20req,BPIC20 Request,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.7634408602150538,0.8163265306122449,-5.2885670397191165
+b,bpic20req,BPIC20 Request,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.7634408602150538,0.7738693467336684,-1.042848651861461
+c,sepsis,Sepsis,unidirectional,Unidirectional graph,validation_max_f1,42,42,f1,0.6423357664233577,0.3554006968641115,28.693506955924615
+c,sepsis,Sepsis,unidirectional,Unidirectional graph,validation_max_f1,42,42,recall,0.6646525679758308,0.4622356495468278,20.241691842900305
+c,sepsis,Sepsis,unidirectional,Unidirectional graph,validation_max_f1,42,42,mcc,0.5457888887866456,0.1427054220633201,40.30834667233255
+c,sepsis,Sepsis,homogeneous,Relation-shared encoding,validation_max_f1,42,42,f1,0.6423357664233577,0.718978102189781,-7.6642335766423315
+c,sepsis,Sepsis,homogeneous,Relation-shared encoding,validation_max_f1,42,42,recall,0.6646525679758308,0.595166163141994,6.9486404833836835
+c,sepsis,Sepsis,homogeneous,Relation-shared encoding,validation_max_f1,42,42,mcc,0.5457888887866456,0.685577744291546,-13.97888555049005
+c,bpic17o,BPIC17O,no_attention,Mean pooling,validation_max_f1,42,42,f1,0.5212527964205816,0.5294271514517395,-0.8174355031157821
+c,bpic17o,BPIC17O,no_attention,Mean pooling,validation_max_f1,42,42,recall,0.585427135678392,0.635678391959799,-5.025125628140703
+c,bpic17o,BPIC17O,no_attention,Mean pooling,validation_max_f1,42,42,mcc,0.4307092438012633,0.4400432597370463,-0.933401593578298
